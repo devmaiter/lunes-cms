@@ -17,6 +17,14 @@ class Job(models.Model):
     """
 
     released = models.BooleanField(default=False, verbose_name=_("released"))
+    archived = models.BooleanField(
+        default=False,
+        verbose_name=_("archived"),
+        help_text=_(
+            "Archived jobs are hidden from the default job list and are not "
+            "published via the API. They can be restored at any time."
+        ),
+    )
     name = models.CharField(max_length=255, verbose_name=_("job"))
     icon = models.ImageField(
         upload_to=convert_umlaute_images, blank=True, verbose_name=_("icon")
